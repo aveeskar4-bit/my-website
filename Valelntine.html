@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  overflow-x: hidden;
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+  cursor: none;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  padding: 28px;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  width: 90%;
+  max-width: 400px;
+  margin: 100px auto;
+  animation: pop 1s ease;
+  transition: all 0.3s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h2 { color: #f43f5e; font-weight: 600; font-size: 1.4rem; }
+.ring { display: inline-block; font-size: 22px; opacity: 0.8; transition: all 0.3s ease; }
+.ring.active { animation: sparkle 1.5s infinite; }
+
+@keyframes sparkle {
+  0% { transform: rotate(0deg) scale(1); opacity:0.7; }
+  50% { transform: rotate(10deg) scale(1.2); opacity:1; }
+  100% { transform: rotate(0deg) scale(1); opacity:0.7; }
+}
+
+button {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  margin: 12px 6px;
+  font-family: inherit;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+#yes:hover { box-shadow: 0 0 12px #f43f5e, 0 0 24px #f43f5e66; }
+#no:hover { animation: shake 0.3s; }
+
+@keyframes shake {
+  0% { transform: translate(0px,0) rotate(0deg); }
+  25% { transform: translate(-4px,0) rotate(-5deg); }
+  50% { transform: translate(4px,0) rotate(5deg); }
+  75% { transform: translate(-2px,0) rotate(-2deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+#yes { background: #f43f5e; color: white; transition: all 0.3s ease; }
+#no { background: #64748b; color: white; position: absolute; }
+
+#thankyou, #letter1, #letter2 { display: none; text-align: left; }
+
+.line {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.gif { width: 120px; margin: 15px auto 15px; display: block; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
+
+.gif-container {
+  position: relative;
+  display: inline-block;
+}
+
+.sparkle {
+  position: relative;
+  z-index: 1;
+  animation: gentleGlow 2.5s infinite alternate;
+  box-shadow: 0 0 12px rgba(255,255,255,0.1);
+  border-radius: 12px;
+}
+
+@keyframes gentleGlow {
+  0% { box-shadow: 0 0 8px rgba(255,255,255,0.1); transform: scale(1); }
+  50% { box-shadow: 0 0 20px rgba(255,192,203,0.4); transform: scale(1.02); }
+  100% { box-shadow: 0 0 8px rgba(255,255,255,0.1); transform: scale(1); }
+}
+
+.emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "NotoColorEmoji", "Segoe UI Symbol", sans-serif;
+  font-size: 16px;
+  vertical-align: middle;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 14px;
+  animation: floatUp 7s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-110vh); }
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: pink;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.9;
+  border-radius: 50%;
+}
+
+@media screen and (max-width: 480px) {
+  h2 { font-size: 1.2rem; }
+  .card { margin: 80px 10px; }
+  .gif { width: 90px; }
+}
+</style>
+</head>
+<body>
+
+<!-- QUESTION -->
+<div class="card" id="questionBox">
+  <h2>Will you be my Valentine? <span class="ring" id="ring">💍</span> 😪</h2>
+  <button id="yes">Yes <span class="emoji">💗</span></button>
+  <button id="no">No <span class="emoji">🙈</span></button>
+</div>
+
+<!-- THANK YOU -->
+<div class="card" id="thankyou">
+  <h2>Thank you so much for choosing me, baby! ❤️</h2>
+  <img class="gif" src="https://media.tenor.com/xpKZx2VnIXwAAAAC/excited-cringe.gif" alt="Excited">
+  <button id="clickBaby">Click it, baby! 😘</button>
+</div>
+
+<!-- LETTER PAGE 1 -->
+<div class="card" id="letter1">
+  <div class="gif-container">
+    <img class="gif sparkle" src="https://media.tenor.com/8gGz2hMHTYIAAAAC/cat-hug.gif" alt="Cat hugging">
+  </div>
+  <div class="gif-container">
+    <img class="gif sparkle" src="https://media.tenor.com/XyDJ0Ck1sWcAAAAC/rose-bouquet.gif" alt="Rose bouquet" style="width:80px; margin:10px auto;">
+  </div>
+  <p>
+    <span class="line">This Valentine’s Day, I want to open my heart and tell you what words often fail to carry—</span>
+    <span class="line">how deeply, truly, and endlessly I love you <span class="emoji">🥹</span><span class="emoji">💗</span> 😽🤗</span>
+    <span class="line">Loving you feels like home, like calm after chaos, like a quiet promise that no matter what the world throws our way, we’ll face it together <span class="emoji">😌</span><span class="emoji">💞</span></span>
+    <span class="line">I cherish every single moment we’ve spent together, our laughter, our talks, the quiet comforts, and all the little adventures that made us smile. You’ve made my life brighter every day.</span>
+  </p>
+</div>
+
+<!-- LETTER PAGE 2 -->
+<div class="card" id="letter2">
+  <p>
+    <span class="line">You’ve become my favorite thought, my safest place, and the reason my heart feels full. <span class="emoji">✨</span></span>
+    <span class="line">I admire your kindness, your strength, and all the little quirks that make you uniquely you <span class="emoji">😽🤗</span></span>
+    <span class="line">I choose you—today and always <span class="emoji">🫶</span>. Every moment with you is a memory I treasure, and I can’t wait for all the adventures, laughter, and quiet comforts we have yet to share.</span>
+  </p>
+  <p style="text-align:left; margin-top:20px; font-style:italic; font-weight:600;">Truly yours,<br>Avee</p>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const ring = document.getElementById('ring');
+const letter1 = document.getElementById('letter1');
+const letter2 = document.getElementById('letter2');
+const thankyou = document.getElementById('thankyou');
+const clickBabyBtn = document.getElementById('clickBaby');
+
+let noClicks = 0;
+let yesClicked = false;
+
+// Playful NO button
+function randomPosition(element) {
+  const x = Math.random() * (window.innerWidth - element.offsetWidth);
+  const y = Math.random() * (window.innerHeight - element.offsetHeight - 100) + 50;
+  element.style.left = x + 'px';
+  element.style.top = y + 'px';
+}
+
+noBtn.addEventListener('click', () => {
+  if (!yesClicked) {
+    randomPosition(noBtn);
+    noClicks++;
+    yesBtn.style.transform = `scale(${1 + noClicks*0.05})`;
+  }
+});
+
+// After YES
+yesBtn.addEventListener('click', () => {
+  yesClicked = true;
+  document.getElementById("questionBox").style.display = "none";
+  setTimeout(() => {
+    thankyou.style.display = "block";
+  }, 600);
+});
+
+clickBabyBtn.addEventListener('click', () => {
+  thankyou.style.display = "none";
+  ring.classList.add("active");
+  letter1.style.display = "block";
+  animateLines(letter1);
+  setTimeout(() => {
+    letter2.style.display = "block";
+    animateLines(letter2);
+    spawnConfetti(80);
+  }, 3000);
+});
+
+// Animate lines
+function animateLines(card) {
+  const lines = card.querySelectorAll(".line");
+  lines.forEach((line, i) => {
+    setTimeout(() => {
+      line.style.opacity = 1;
+      line.style.transform = "translateY(0)";
+    }, i * 800);
+  });
+}
+
+// floating hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 700);
+
+// Confetti
+function spawnConfetti(count){
+  for(let i=0;i<count;i++){
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.top = -10 + 'px';
+    confetti.style.background = ['#f43f5e','#f472b6','#fb7185','#fbbf24'][Math.floor(Math.random()*4)];
+    document.body.appendChild(confetti);
+    let animDuration = Math.random() * 2 + 3;
+    confetti.animate([
+      { transform: `translateY(0) rotate(0deg)` },
+      { transform: `translateY(100vh) rotate(${Math.random()*360}deg)` }
+    ], {
+      duration: animDuration*1000,
+      easing: 'linear'
+    });
+    setTimeout(()=>confetti.remove(), animDuration*1000);
+  }
+}
+
+// Cursor hearts
+document.addEventListener('mousemove', function(e){
+  const heart = document.createElement('div');
+  heart.style.position = 'fixed';
+  heart.style.left = e.clientX + 'px';
+  heart.style.top = e.clientY + 'px';
+  heart.style.fontSize = '14px';
+  heart.style.pointerEvents = 'none';
+  heart.style.zIndex = 9999;
+  heart.innerHTML = '💗';
+  heart.style.opacity = 0.6;
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(), 1200);
+});
+</script>
+</body>
+</html>
